@@ -33,7 +33,11 @@ try:
     playlist_name = selected_playlist['name']
 
     # 4. Obtenemos las canciones de esa playlist.
-    tracks_response = sp.playlist_tracks(playlist_id)
+    # --- LA LÍNEA CLAVE DEL CAMBIO ---
+    # El "Porqué": Al especificar 'market="CO"', le pedimos a Spotify que nos dé la información
+    # de las canciones tal como están disponibles en Colombia. Esto resuelve los errores 403
+    # que ocurren cuando la API no está segura de la disponibilidad del contenido.
+    tracks_response = sp.playlist_tracks(playlist_id, market="CO")
     tracks_items = tracks_response['items']
 
     # --- CAMBIO DE LÓGICA: PROCESAMIENTO UNO POR UNO ---
